@@ -188,7 +188,7 @@
       <div class="hero">
         <h1>I build software, then figure out how to break it.</h1>
         <p>Computer science student at VIT-AP University, working where software engineering meets security. Mostly Python, backend systems, and vulnerability tooling.</p>
-        <div class="status"><span class="dot" aria-hidden="true"></span>Open to software engineering and security roles from December 2026</div>
+        
       </div>
 
       <section id="work" aria-labelledby="work-h">
@@ -196,14 +196,13 @@
         <div class="content feature">
           <h3>SentinelLite</h3>
           <a class="live" href="https://sentinellite.com" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Live at sentinellite.com</a>
-          <p>A containerized security platform that audits a network, matches what it finds against known CVEs, ranks the risk, and suggests fixes. Built as my capstone project.</p>
+          <p>A defensive security toolkit that checks domains, servers and logs, then explains each finding and how to fix it. Capstone project, team of four.</p>
           <ul>
-            <li><strong>Async network auditing.</strong> Scans hosts and services concurrently in Python, cutting full-subnet audit time by 65% across 50+ hosts.</li>
-            <li><strong>Risk scoring.</strong> Maps discovered service versions to CVE data and ranks 200+ findings per scan using CVSS v3.1 and OWASP Top 10.</li>
-            <li><strong>Auto-remediation.</strong> An LLM module generates context-aware fix snippets, shown in a TypeScript dashboard.</li>
-            <li><strong>Microservices.</strong> Docker services behind an Nginx reverse proxy, so the whole platform starts with one command.</li>
+            <li><strong>Async port scanning.</strong> Python asyncio, with strict timeouts and up to 50 connections at a time.</li>
+            <li><strong>Guarded targets.</strong> Scans run only on approved targets, with private addresses blocked and rate limits per user.</li>
+            <li><strong>Log analysis.</strong> Finds password guessing, spraying and probing in uploaded logs.</li>
           </ul>
-          <div class="stack">Python, TypeScript, Docker, Nginx, CVSS v3.1, OWASP</div>
+          <div class="stack">Python, FastAPI, React, SQLite, Docker</div>
         </div>
       </section>
 
