@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The last muster</title>
+<meta name="claude:search" content="An unofficial, fan-made introduction to the Warhammer 40,000 setting. A stern war terminal asks five questions, then stamps out your service record and projected death. A field manual explains every feature. A faction archive lets you browse and search Astartes chapters, traitor legions, Imperial forces, Chaos and xenos. Near-black and bone, with a turning planet seen through a gothic arch. Interactive fiction, personality quiz and lore guide.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze:wght@500;700;800&family=Chivo+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d0e0f;--slab:#191b1c;--line:#3b3e3f;--ink:#e9e2d0;--dim:#aaa594;--cold:#a3cbdc;--red:#f0574a}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Chivo Mono",ui-monospace,Menlo,monospace;overflow-x:clip;display:flex;flex-direction:column;min-height:100dvh}
+h1,h2,h3{font-family:Grenze,Georgia,serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0 0 1em}a{color:var(--cold);text-underline-offset:4px}
+button,input{font:inherit;color:inherit}
+button{min-height:46px;padding:10px 18px;background:var(--slab);border:1px solid var(--line);border-radius:0;cursor:pointer;text-align:left}
+button:hover{border-color:var(--ink)}
+.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+:focus-visible{outline:3px solid var(--cold);outline-offset:3px}
+#file:focus,h1:focus,h2:focus{outline:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:8px max(4vw,16px);border-bottom:6px double var(--line)}
+header b{font:800 24px/1 Grenze,Georgia,serif;margin-right:auto}
+header a{color:var(--ink);text-decoration:none;padding:11px 0;border-bottom:3px solid transparent}
+header a[aria-current]{border-color:var(--cold)}
+header button{background:none;border:0;padding:10px 0}
+</style>
+<header><b>The last muster</b><a href="#induction">Induction</a><a href="#archive">Archive</a><button id="snd" aria-pressed="true">Sound on</button></header>
+
+<style>
+#induction-view{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);padding:clamp(20px,3vw,44px) max(4vw,16px);max-width:1320px;width:100%;margin:auto}
+#term{align-self:center;min-height:440px}
+#term h1{font-size:clamp(38px,6vw,64px);margin-bottom:18px}
+#term h2{font-size:clamp(29px,4vw,44px);margin:0 0 24px}
+#term .row{display:flex;flex-wrap:wrap;gap:10px}
+#term .opts{display:grid;gap:10px}
+#log p{margin:0 0 6px}.dim{color:var(--dim)}.red{color:var(--red)}
+.win{align-self:center;clip-path:url(#arch);background:#6e6a5e;padding:10px;aspect-ratio:4/5;max-height:76vh;width:100%;max-width:560px;justify-self:center}
+.win div{height:100%;clip-path:url(#arch);background:#2b2c2b;padding:18px}
+.win canvas{display:block;width:100%;height:100%;clip-path:url(#arch);background:#050607}
+@media(max-width:680px){#induction-view{grid-template-columns:minmax(0,1fr)}.win{order:-1;aspect-ratio:6/5;max-width:340px}#term{min-height:0}}
+.rec{border:6px double var(--line);background:var(--slab);padding:18px clamp(14px,2.5vw,26px);margin:0 0 18px;position:relative}
+.rec div{padding:8px 0;border-bottom:1px solid var(--line)}
+.rec div:last-of-type{border:0}
+.rec small{display:block;font-size:13px;color:var(--dim)}
+.rec strong{font:700 clamp(21px,2.6vw,27px)/1.15 Grenze,Georgia,serif}
+.seal{display:inline-block;font:800 clamp(28px,5vw,44px)/1 Grenze,Georgia,serif;border:5px solid;padding:8px 16px;margin-top:10px;transform:rotate(-4deg)}
+.hit{animation:hit .28s cubic-bezier(.2,.9,.3,1) both}
+@keyframes hit{from{opacity:0;transform:scale(1.5) rotate(0)}}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translate(-5px,3px)}50%{transform:translate(4px,-3px)}75%{transform:translate(-2px,2px)}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0 1V.42Q.04 .14 .5 0Q.96 .14 1 .42V1Z"/></clipPath></svg>
+<main id="induction-view">
+<section id="term" aria-live="polite">
+<h1>Report for induction</h1>
+<p>It is the 41st millennium. Humanity holds a million worlds and is losing them. You are needed on one.</p>
+<p class="dim">Five questions. Then your record, and the enemy that ends it. No prior knowledge required.</p>
+<div class="row"><button class="go" id="begin">Begin induction</button><button id="mine" hidden>Show my record</button><button id="toarch">Open the archive</button></div>
+</section>
+<div class="win"><div><canvas id="globe" role="img" aria-label="A turning planet seen through a gothic window, with a rank of soldiers standing before it. Red patches mark lost ground."></canvas></div></div>
+</main>
+
+<style>
+#archive-view{flex:1;display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1320px;width:100%;margin:0 auto}
+#side{border-right:1px solid var(--line);padding:20px 14px 20px max(16px,2vw);font-size:14px}
+#side input{width:100%;min-height:46px;font-size:16px;background:var(--slab);border:1px solid var(--line);padding:8px 12px;margin-bottom:12px}
+#tree{max-height:calc(100vh - 220px);overflow-y:auto}
+#tree ul{list-style:none;margin:0;padding:0 0 0 14px}#tree>ul{padding:0}
+#tree a{display:block;padding:5px 6px;color:var(--ink);text-decoration:none}
+#tree a:hover{background:var(--slab)}#tree a[aria-current]{background:var(--ink);color:var(--bg)}
+#file{padding:clamp(20px,3vw,44px) max(3vw,16px);scroll-margin-top:0}
+.crumb{font-size:14px;margin-bottom:18px}.crumb a{display:inline-block;padding:6px 0}
+#file h1{font-size:clamp(38px,5.5vw,62px)}
+.flag{height:clamp(54px,9vw,96px);margin:18px 0;clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,0 100%)}
+.lead{font:700 clamp(22px,2.6vw,29px)/1.25 Grenze,Georgia,serif;margin:16px 0;max-width:34em}
+#file>p{max-width:66ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:24px 0;padding:16px 0;border-block:1px solid var(--line)}
+.facts div{margin:0}.facts dt{font-size:13px;color:var(--dim)}.facts dd{margin:0}
+#file h2{font-size:28px;margin:30px 0 12px}
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:2px}
+.kids>div{background:var(--slab);padding:14px 16px}
+.kids h3 a{display:block;padding:6px 0;font-size:24px;color:var(--ink)}
+.kids p{font-size:14px;margin:4px 0 0;color:var(--dim)}
+.sub{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;margin-top:6px}.sub a{padding:6px 0}
+@media(max-width:760px){#archive-view{grid-template-columns:minmax(0,1fr)}#side{border:0;padding:16px 16px 0}#tree:not(.found){display:none}#tree{max-height:50vh}}
+</style>
+<main id="archive-view" hidden>
+<nav id="side" aria-label="Faction archive"><label for="find" class="dim">Search the archive</label><input id="find" type="search" autocomplete="off" placeholder="Try Fenris or Ahriman"><div id="tree"></div></nav>
+<article id="file" tabindex="-1"></article>
+</main>
+
+<style>
+#guide-view{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,52px) max(4vw,16px)}
+#guide-view h1{font-size:clamp(38px,6vw,64px)}
+#guide-view h2{font-size:clamp(27px,3.4vw,36px);margin:44px 0 14px;padding-top:18px;border-top:6px double var(--line)}
+#guide-view p,#guide-view li{max-width:68ch}#guide-view li{margin-bottom:8px}
+#guide-view ol,#guide-view ul{padding-left:1.6em;margin:0 0 1em}
+.pairs{display:grid;gap:2px;margin:0 0 1em}
+.pairs>div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 20px;align-items:center;background:var(--slab);padding:10px 14px}
+.pairs strong{font-weight:600}
+@media(max-width:600px){.pairs>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="guide-view" hidden>
+<h1 id="gtop" tabindex="-1">Field manual</h1>
+<p class="lead" style="font:700 clamp(22px,2.6vw,29px)/1.25 Grenze,Georgia,serif;margin:16px 0">Read this once. Then report for induction.</p>
+<p>The last muster has two halves. The induction introduces a newcomer to the setting in a few minutes. The archive lets anyone read about the factions in any order.</p>
+<h2>Run the induction</h2>
+<ol>
+<li>Turn your volume up and press <a href="#induction">Begin induction</a>. Sound starts with your first press.</li>
+<li>Press any empty part of the text area to skip the typing.</li>
+<li>Answer five questions. Use Amend my last answer to step back.</li>
+<li>Read your service record, then follow the threat briefing to the enemy that ends you.</li>
+<li>Copy your record to send it to someone, or press Muster again for a different fate.</li>
+</ol>
+<h2>What your answers decide</h2>
+<div class="pairs">
+<div><strong>First sight</strong><span>Your homeworld</span></div>
+<div><strong>Your hands</strong><span>Your role in the regiment</span></div>
+<div><strong>Your offence</strong><span>The crime on your file</span></div>
+<div><strong>What wakes you</strong><span>The enemy that kills you</span></div>
+<div><strong>The breaking line</strong><span>How you die, and whether your name is kept</span></div>
+</div>
+<p>There are 512 possible records and eight endings: four enemies, each with two deaths.</p>
+<h2>Use the archive</h2>
+<ul>
+<li>Start at <a href="#archive">the four great divisions</a> and open files downward. For example: Astartes, Loyal chapters, Blood Angels, Flesh Tearers.</li>
+<li>A plus sign in the side list means there are more files inside. On a phone the side list is hidden, so use the links in each file.</li>
+<li>Search finds names, leaders, homeworlds and any word in a file.</li>
+<li>Connected files lead to rivals, allies and old wounds.</li>
+<li>Every file has its own address. Copy it from the address bar to send someone straight there.</li>
+</ul>
+<h2>Give a command</h2>
+<p>The command bar sits at the bottom of every screen. Type a command and press Enter, or press one here to run it.</p>
+<div class="pairs" id="cmds"></div>
+<p>Typing a faction's name on its own also opens its file. The engine answers at least one question it does not list.</p>
+<h2>If something is wrong</h2>
+<div class="pairs">
+<div><strong>No sound</strong><span>Check that the top bar says Sound on, then press any button in the induction. Check the silent switch on a phone.</span></div>
+<div><strong>No animation</strong><span>Your device is set to reduce motion. The page respects that and shows everything at once.</span></div>
+<div><strong>Record missing</strong><span>Your last record is kept only in this browser. Private windows, cleared data or another device start empty.</span></div>
+</div>
+</main>
+
+<style>
+footer{border-top:6px double var(--line);padding:10px max(4vw,16px) 14px}
+footer form{display:flex;align-items:center;gap:10px}footer input{flex:1;min-height:46px;background:none;border:0;font-size:16px}
+#out{margin:0;color:var(--cold);white-space:pre-wrap}footer small{font-size:13px;color:var(--dim)}
+</style>
+<footer><p id="out" role="status"></p><form id="cmd"><label for="line">Command</label><input id="line" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help"></form>
+<p style="margin:0 0 6px"><a href="#guide" style="display:inline-block;padding:8px 0">Field manual: how to use everything here</a></p>
+<small>Unofficial fan project, not affiliated with or endorsed by Games Workshop. Original writing and artwork; Warhammer 40,000 names belong to their owner.</small></footer>
+
+<script>
+{
+// id | parent | name | colours | lead | text | facts | related
+const RAW=`
+astartes||Astartes|#8b9094,#3a3d40|Made, not born. Built to end wars.|Space Marines are human boys remade with implanted organs, brutal training and powered armour. Twenty legions were created. Two were erased from history, nine turned traitor, and nine stayed loyal.||
+loyal|astartes|Loyal chapters|#c9c2ae,#54656e|About a thousand warriors each. Never enough of them.|After the great civil war called the Horus Heresy, the loyal legions were broken into chapters so no one commander could ever hold a legion again. Most chapters trace their blood to one of nine founding legions.||traitor
+traitor|astartes|Traitor Astartes|#5a1d1a,#1c1c1c|They were heroes first. That is the wound.|Half the legions followed Horus against the Emperor. They lost, fled into the warp-torn region called the Eye of Terror, and have waged the Long War ever since.||loyal,gods
+ultramarines|loyal|Ultramarines|#1f4aa0,#c9a94a|Discipline as a weapon. Order as a creed.|The model that most chapters are measured against. They rule a realm of worlds called Ultramar, and their primarch has returned to lead the whole Imperium's defence. The Space Marine games follow Titus, one of their own.|Primarch=Roboute Guilliman, returned;Homeworld=Macragge;Known for=Tactical doctrine|tyranids,thousandsons
+darkangels|loyal|Dark Angels|#1d4431,#d9cfb0|The first legion. The first secret.|Knightly, proud and watched. When their homeworld broke apart, some of their own had turned traitor. They have hunted those Fallen for ten thousand years and told almost no one.|Primarch=Lion El'Jonson, returned;Home=The Rock, a shard of Caliban;Known for=Secrecy and the hunt|
+whitescars|loyal|White Scars|#ece8df,#a3262a|Arrive first. Leave nothing. Be gone.|Riders of the steppe, raised among warring tribes. They fight at terrible speed on bikes and fast transports, and value freedom more than most of the Imperium finds comfortable.|Primarch=Jaghatai Khan, missing;Homeworld=Chogoris;Known for=Mounted speed|
+spacewolves|loyal|Space Wolves|#8296a6,#c8a640|They keep their oaths. They ignore your orders.|Warriors of a frozen death world, organised into great companies under Wolf Lords. They write sagas, distrust rulebooks, and carry a flaw in their blood that can turn a man into a beast.|Primarch=Leman Russ, missing;Homeworld=Fenris;Known for=Ferocity and loyalty|thousandsons
+imperialfists|loyal|Imperial Fists|#e0ad22,#161616|The wall holds because they are the wall.|Masters of siege and fortification. They defended the Emperor's palace on Terra at the end of the Heresy, and stubborn endurance has been their creed since.|Primarch=Rogal Dorn, believed dead;Home=The Phalanx, a vast star fortress;Known for=Siege warfare|ironwarriors
+bloodangels|loyal|Blood Angels|#a51d1f,#d1ab4b|Beauty over an abyss.|Noble, artistic and doomed. Their primarch's murder is burned into their blood. Some lose themselves in visions of his death, and all of them fight a private thirst.|Primarch=Sanguinius, slain by Horus;Homeworld=Baal;Known for=Assault and the Black Rage|
+ironhands|loyal|Iron Hands|#1b1c1e,#a7adb0|Flesh failed once. It will not be trusted again.|Their primarch was beheaded by a brother he loved. They answered grief with contempt for weakness, replacing living flesh with machine.|Primarch=Ferrus Manus, slain;Homeworld=Medusa;Known for=Bionics and armour|emperorschildren,mechanicus
+salamanders|loyal|Salamanders|#1f7040,#d9661f|Fire for the enemy. A shield for everyone else.|Smiths from a volcanic world who live among their people. In a setting that spends lives freely, they are known for refusing to.|Primarch=Vulkan, missing;Homeworld=Nocturne;Known for=Flame, craft and compassion|
+ravenguard|loyal|Raven Guard|#141517,#dfe1e2|You will not see the blow. That is mercy.|Infiltrators and saboteurs who strike once at the point that matters. Their legion was nearly annihilated in the massacre at Isstvan V.|Primarch=Corvus Corax, vanished;Home=Deliverance, a moon;Known for=Stealth|
+apart|loyal|Chapters set apart|#7d858a,#4d3b63|No common founding. No common duty.|Some chapters have a special purpose, or a past nobody can confirm.||
+novamarines|ultramarines|Novamarines|#e4dfd0,#26478f|Old blood. Older discipline.|One of the earliest Ultramarines successors, holding close to the rules of war their primarch wrote.||
+genesis|ultramarines|Genesis Chapter|#a32626,#d2b04c|First among the sons.|A Second Founding chapter that keeps close ties with its parent and honours its traditions.||
+mortifactors|ultramarines|Mortifactors|#17181a,#d8d0b8|They keep the skulls close.|A death-obsessed successor whose grim rites sit uneasily beside the clean order of the Ultramarines.||
+scythes|ultramarines|Scythes of the Emperor|#1a1a1a,#d9b32a|One hive fleet. One world. Almost nobody left.|Their homeworld, Sotha, fell to the Tyranids, and the chapter was reduced to a remnant.|Homeworld=Sotha, lost|kraken
+absolution|darkangels|Angels of Absolution|#d9d0b6,#1d4431|They believe the debt is paid.|They share the hunt for the Fallen, but hold that the old sin has already been forgiven.||
+redemption|darkangels|Angels of Redemption|#1d4431,#d8d1bd|They believe it never will be.|Hunters who pursue the Fallen with extreme zeal, and will abandon allies to do it.||
+consecrators|darkangels|Consecrators|#151617,#c8bfa4|Ancient arms, carried by unknown hands.|A secretive chapter known for the unusual number of relic weapons and machines it takes to war.||
+stormlords|whitescars|Storm Lords|#ddd9cc,#5c2a68|The hunt continues under another name.|A White Scars successor that keeps its parent's love of the fast attack.||
+mantis|whitescars|Mantis Warriors|#2f7a45,#d9b63a|They chose the wrong friend.|They sided with the rebel lord of Badab, and paid for it with a hundred-year crusade of penance.||redcorsairs
+wolfbrothers|spacewolves|Wolf Brothers|#7d8b95,#2b2d2f|A cautionary tale.|The first attempt at a Space Wolves successor. Their unstable blood ran wild, and the chapter was disbanded.||
+wolfspear|spacewolves|Wolfspear|#6f8494,#a02d28|A second attempt, ten thousand years late.|A modern successor made possible by the newer Primaris Marines, and hardened by the hunt for traitors.||
+blacktemplars|imperialfists|Black Templars|#101112,#eeeae0|The crusade never ended. Not for them.|Zealots descended from Sigismund, first champion of the Imperial Fists. They have no fixed homeworld, only fleets forever on crusade, and they hate psykers.|Founder=Sigismund;Known for=Vows and close combat|
+crimsonfists|imperialfists|Crimson Fists|#1d2f63,#a81f24|They have been nearly destroyed. Nearly.|A stray missile destroyed their fortress as Orks invaded Rynn's World. The survivors held anyway, and rebuilt.|Homeworld=Rynn's World;Leader=Pedro Kantor|orks
+excoriators|imperialfists|Excoriators|#d8d0ba,#9b2623|Every scar on the armour is kept.|They leave battle damage visible and bear suffering as proof of duty.||
+fleshtearers|bloodangels|Flesh Tearers|#6f1317,#191919|The rage is winning.|The most savage of the Blood Angels' heirs. Few in number, feared by allies, and led by a man fighting to give their fury a purpose.|Homeworld=Cretacia;Leader=Gabriel Seth|
+encarmine|bloodangels|Angels Encarmine|#a51e20,#181818|Always at war. Never at rest.|A Second Founding chapter known for seeking battle almost without pause.||
+lamenters|bloodangels|Lamenters|#e2bd2d,#ece8dc|Kindness, punished without end.|They protect civilians at great cost and suffer catastrophe after catastrophe. They joined the losing side at Badab.||redcorsairs,tyranids
+blooddrinkers|bloodangels|Blood Drinkers|#a02022,#d6b34e|They made peace with the thirst. Ask how.|Outwardly serene, they control the flaw in their blood by ritual indulgence.||
+redtalons|ironhands|Red Talons|#a21f22,#17181a|Hatred, carefully maintained.|Successors who inherited the Iron Hands' coldness and their unforgiving grudge against traitors.||
+brazenclaws|ironhands|Brazen Claws|#9c2a26,#2b5a72|Their world burned. They went after the ones responsible.|After daemons ravaged their homeworld, they launched a vengeful crusade into the Eye of Terror.||daemons
+sonsofmedusa|ironhands|Sons of Medusa|#3c7a4d,#d8d5c8|Born from a schism.|Formed from Iron Hands and successors who split over matters of machine doctrine.||mechanicus
+blackdragons|salamanders|Black Dragons|#17181a,#c9c5b8|The mutation is a blade. Use it.|Bony growths jut from their arms and skulls. They sharpen them. Their link to the Salamanders is suspected, not proven.||
+stormgiants|salamanders|Storm Giants|#c9772a,#2e4a63|Large. Patient. Merciful, for Astartes.|Often believed to carry Salamanders blood, though the link is not certain.||
+raptors|ravenguard|Raptors|#5b6148,#22241f|No glory. Only results.|Pragmatists who wear drab colours, use camouflage and prefer aimed fire to heroics.||
+revilers|ravenguard|Revilers|#3a3d42,#a9adb0|The enemy breaks before the attack.|Secretive successors who favour sabotage and dread.||
+carcharodons|ravenguard|Carcharodons|#7e868a,#161718|They came out of the dark, and they went back.|A silent, savage fleet that hunts beyond the galaxy's edge. Raven Guard descent is hinted at, never confirmed.||tyranids
+greyknights|apart|Grey Knights|#a9b3ba,#a32a27|You were never here. Neither were they.|A secret chapter of psykers created to destroy daemons. Ordinary soldiers who witness them may be mind-wiped or killed. None of the chapter is known to have fallen to Chaos.|Home=Titan, moon of Saturn;Duty=Hunting daemons|daemons,inquisition
+deathwatch|apart|Deathwatch|#121314,#b3bac0|Every chapter sends its best. Few return.|Veterans loaned by many chapters to small kill teams. They paint their armour black, keep one shoulder in their old colours, and hunt aliens.|Duty=Hunting xenos|xenos,inquisition
+bloodravens|apart|Blood Ravens|#8e2323,#d9ceb2|They seek knowledge. They fear one answer.|Scholars and psykers who do not know which primarch made them. They became famous through the Dawn of War games.|Primarch=Unknown|
+blacklegion|traitor|Black Legion|#101112,#c4a046|Once the Emperor's favourites. Now His executioners.|They were the Luna Wolves, then the Sons of Horus. After their father's defeat Abaddon painted them black and took command. He broke Cadia, and the galaxy split open.|Primarch=Horus, destroyed;Warmaster=Abaddon the Despoiler;Origin=Cthonia|cadia
+wordbearers|traitor|Word Bearers|#7c1a1d,#bfb79f|They needed a god. They found four.|The Emperor punished them for worshipping Him. They turned to beings that wanted worship, and led the other legions into heresy.|Primarch=Lorgar, daemon prince;Origin=Colchis;Known for=Faith and summoning|daemons
+ironwarriors|traitor|Iron Warriors|#7d8285,#c99a2b|Every wall can be broken. So can every man.|Siege experts given the worst wars and none of the thanks. Bitterness made them traitors, and arithmetic makes them lethal.|Primarch=Perturabo, daemon prince;Origin=Olympia;Known for=Siege warfare|imperialfists
+nightlords|traitor|Night Lords|#1b2a4d,#c4c8cc|They do not worship. They hunt.|Terror was their method of keeping the peace. Their primarch foresaw his own murder and allowed it, to prove a point.|Primarch=Konrad Curze, assassinated;Origin=Nostramo, destroyed;Known for=Fear|assassins
+alphalegion|traitor|Alpha Legion|#1e6c78,#3a7a4b|This file may have been altered.|Infiltrators and liars. They all claim the same name, and some accounts say they turned traitor to serve a longer plan. Nobody can prove it.|Primarch=Alpharius Omegon, twins;Origin=Unknown;Known for=Deception|
+worldeaters|traitor|World Eaters|#9d1b1c,#c8a043|Implants took their peace. A god took the rest.|Devices hammered into their brains turned pain into rage. They now belong to Khorne, and slaughter whoever is nearest.|Primarch=Angron, daemon prince;Origin=Nuceria, Angron's world;Champion=Khârn the Betrayer|khorne
+emperorschildren|traitor|Emperor's Children|#7b3b86,#d6a7bf|Perfection was the first step down.|They were allowed to wear the Emperor's own eagle. The pursuit of perfection became the pursuit of sensation, and Slaanesh was waiting.|Primarch=Fulgrim, daemon prince;Origin=Chemos;Known for=Excess|slaanesh,ironhands
+deathguard|traitor|Death Guard|#7a8052,#6b4b2d|They cannot suffer any more. They made sure of it.|Trapped in the warp with a plague that would not let them die, they surrendered to Nurgle. Now bloated and rotting, they advance slowly and do not stop.|Primarch=Mortarion, daemon prince;Origin=Barbarus;Known for=Endurance and plague|nurgle
+thousandsons|traitor|Thousand Sons|#1f5f9e,#d1ab45|They tried to warn Him. They broke everything.|A legion of sorcerers. A spell meant to save them from mutation turned most to dust sealed inside their armour, still marching.|Primarch=Magnus the Red, daemon prince;Origin=Prospero, burned;Known for=Sorcery|tzeentch,spacewolves
+renegades|traitor|Renegade chapters|#5f2320,#2a2a2a|The Heresy ended. The betrayals did not.|Not every traitor is ten thousand years old. Loyal chapters still fall through pride, desperation or one bad order.||
+bringers|blacklegion|Bringers of Despair|#101112,#a88734|When they appear, he is near.|The elite Terminators who serve as Abaddon's bodyguard.||
+hounds|blacklegion|Hounds of Abaddon|#14100f,#9b1c1c|Khorne's fury, on Abaddon's leash.|Black Legion warriors given to the Blood God, used as a brutal assault force.||khorne
+harbingers|deathguard|The Harbingers|#6d7549,#33382a|The plague fleet arrives first.|The First Plague Company, commanded by Typhus. He is host to a warp-born swarm, and obeys Nurgle before his own primarch.|Leader=Typhus|nurgle
+anvil|deathguard|Mortarion's Anvil|#80845c,#4b3524|They stand. You break on them.|The Third Plague Company, known for grinding attrition and immovable defence.||
+cults|thousandsons|The nine great cults|#2363a3,#caa23e|Nine schools. Nine hidden motives.|The legion is divided into sorcerous cults devoted to ideas such as time, change, knowledge and duplicity. They scheme against each other as readily as the enemy.||tzeentch
+exiles|thousandsons|Ahriman's exiles|#1c4c82,#b8b1a0|He killed his legion to save it. He is still trying.|Ahriman cast the spell that made his brothers dust, and was banished for it. He now hunts forbidden knowledge across the galaxy for a cure.|Leader=Ahriman|aeldari
+redcorsairs|renegades|Red Corsairs|#8e1f1f,#1a1a1a|A chapter master. A rebel. A pirate king.|Huron, lord of the Astral Claws, stopped paying his tithes and started the Badab War. He lost, fled to the Maelstrom, and took all comers.|Leader=Huron Blackheart;Once=Astral Claws|
+slaughter|renegades|Crimson Slaughter|#8c1a1f,#b5974a|The dead speak. They only fall silent for blood.|Once the loyal Crimson Sabres. They massacred a world's population, and the voices of the victims have haunted them since.|Once=Crimson Sabres|
+purge|renegades|The Purge|#6b7a34,#1d1f1b|No life. No suffering. No exceptions.|Nurgle's servants, bent on ending all life in the galaxy as a kind of cure.||nurgle
+flawless|renegades|Flawless Host|#a84a84,#e0d9ca|Vanity with a bolter.|Slaaneshi renegades convinced of their own perfection.||slaanesh
+imperium||The Imperium|#a88f45,#6b1f1d|A million worlds. One throne. A dying man on it.|Humanity's empire is vast, cruel and terrified. Its Emperor has sat broken on life support for ten thousand years, worshipped as a god He denied being.||loyal
+militarum|imperium|Astra Militarum|#59623f,#b9aa80|Ordinary people. Extraordinary numbers.|The Imperial Guard: billions of human soldiers with rifles, tanks and very little chance. Your induction places you here.|Also called=The Imperial Guard;Known for=Massed infantry and artillery|
+cadia|militarum|Cadian regiments|#767552,#4d5a48|The world broke. The regiments did not.|Cadia guarded the way out of the Eye of Terror until Abaddon destroyed it. Its soldiers fight on without a home.||blacklegion
+krieg|militarum|Death Korps of Krieg|#4b5048,#8b8169|They do not ask to live.|Their world was scoured by atomic war to end its own rebellion. They wear masks and greatcoats, fight in trenches, and spend themselves to pay the debt.||
+catachan|militarum|Catachan Jungle Fighters|#51683a,#a93426|Their home tries to kill them. The war is easier.|Hardened survivors of a lethal jungle world. Experts in ambush, traps and knives.||
+tallarn|militarum|Tallarn Desert Raiders|#c7ab74,#6c5a3a|Hit. Vanish. Hit again.|Masters of mobile desert war, whose once-green world was ruined in the Heresy.||ironwarriors
+sororitas|imperium|Adepta Sororitas|#161617,#b3232a|Faith, armoured and carrying a flamer.|The Sisters of Battle are the warriors of the Imperial church. They are unaugmented humans in power armour, and their belief sometimes produces miracles.||
+martyred|sororitas|Order of Our Martyred Lady|#141415,#a81f25|Grief made into doctrine.|The best-known order, devoted to the memory of Saint Katherine and to vengeance for the fallen.||
+rose|sororitas|Order of the Bloody Rose|#9e1b22,#ece7dc|Closer. Until you can see their eyes.|Wrathful sisters who favour close and furious assault.||
+chalice|sororitas|Order of the Ebon Chalice|#121213,#d8d3c6|The first order. The strictest.|The oldest of the militant orders, holding firmly to the teachings of Alicia Dominica.||
+custodes|imperium|Adeptus Custodes|#c79c35,#7c1c1c|Each one made by hand. Each one worth an army.|The Emperor's personal guard: larger, rarer and more refined than Space Marines. For millennia they rarely left Terra. Now they do.||silence
+silence|custodes|Sisters of Silence|#b08e3e,#5b2230|They have no souls. Witches cannot bear it.|Women born as psychic voids, sworn to silence, who hunt psykers and fight beside the Custodes.||
+mechanicus|imperium|Adeptus Mechanicus|#8f2521,#b0a889|Knowledge is holy. Understanding is optional.|The machine priests of Mars build humanity's weapons and replace their own bodies piece by piece. They treat technology as a religion, and invention with suspicion.|Capital=Mars|necrons
+mars|mechanicus|Mars|#982821,#26282a|The first forge. The loudest prayer.|The heart of the machine cult, and the greatest of all forge worlds.||
+ryza|mechanicus|Ryza|#c56d28,#33454a|Plasma, perfected under siege.|A forge world famous for plasma weapons and for its long war against the Orks.||orks
+stygies|mechanicus|Stygies VIII|#7d2326,#17181a|They study what they should burn.|Secretive priests suspected of dangerous interest in alien technology.||
+knights|imperium|Imperial Knights|#365a7a,#c3a44b|One noble. One engine. One oath.|Aristocrats who pilot towering war machines bonded to their minds. The ghosts of earlier pilots linger in the throne.||chaosknights
+inquisition|imperium|The Inquisition|#1c1c1d,#a62a28|There is no appeal.|Secret agents with nearly unlimited authority. An Inquisitor can commandeer armies or condemn a planet, and they frequently disagree with one another.||
+malleus|inquisition|Ordo Malleus|#7c868d,#7d1f1f|They hunt daemons.|The oldest major branch, with the Grey Knights as its hammer.||greyknights
+hereticus|inquisition|Ordo Hereticus|#2a1c1c,#b3332a|They hunt you.|Investigators of mutants, witches and traitors within the Imperium itself.||sororitas
+ordoxenos|inquisition|Ordo Xenos|#1f2b2b,#8fa3a3|They hunt everything else.|Experts on alien threats, often working with the Deathwatch.||deathwatch
+assassins|imperium|Officio Assassinorum|#121314,#9b2320|One death, placed correctly.|Temples that train killers for a single perfect strike. The Vindicare shoot, the Callidus impersonate, the Eversor rampage, and the Culexus unmake psykers.||nightlords
+chaos||Chaos|#6d1b22,#5b3a6e|It was made from us. It wants us back.|Behind reality lies the warp, a realm shaped by emotion. The worst feelings of living things became gods there. They offer power, and they always collect.||traitor
+gods|chaos|The four gods|#6d1b22,#4f6d3a|Four appetites. No mercy.|The great powers of the warp. They hate each other almost as much as they hunger for mortals.||
+khorne|gods|Khorne|#a3171a,#c19a3c|Blood. From anyone.|God of rage, war and slaughter. He despises sorcery, and does not care whose blood is spilled.||worldeaters
+tzeentch|gods|Tzeentch|#2566a8,#c95c9c|You chose this. He arranged the choice.|God of change, sorcery and ambition. His schemes contradict each other on purpose.||thousandsons
+nurgle|gods|Nurgle|#6f7d36,#7a5a34|He loves you. That is the horror.|God of disease, decay and despair. He is generous and cheerful, and considers plague a gift.||deathguard
+slaanesh|gods|Slaanesh|#a4559a,#e3bccb|More. Always more.|God of excess and obsession, born from the decadence of the Aeldari. The birth destroyed their empire.||emperorschildren,aeldari
+daemons|chaos|Chaos daemons|#8c2424,#4a2b63|Kill one. It remembers.|Fragments of the gods given shape. Slain in our world, most are only cast back into the warp.||greyknights
+chaosknights|chaos|Chaos Knights|#3b2626,#a5823b|The oath broke. The engine kept walking.|Fallen noble houses whose machines and pilots have been corrupted together.||knights
+cultists|chaos|The lost and the damned|#5d4a3a,#7a2020|They were promised something better.|Desperate workers, mutants and deserters. Most of Chaos' armies are ordinary people who had already been failed.||militarum
+xenos||Xenos|#3e6b57,#6f5a8a|The galaxy was never ours.|The Imperium calls every alien xenos and wants them dead. Some feel the same way. Some were here first.||deathwatch
+orks|xenos|Orks|#4c7a2e,#b5372a|They do not want land. They do not want surrender. They want the war itself.|A fungal species bred for battle. They grow stronger as they fight, their crude machines work partly because they believe they do, and a big enough gathering becomes a crusade called a Waaagh!|Leader=Whoever is biggest;Known for=Enjoying it|crimsonfists
+goffs|orks|Goffs|#1a1a1a,#d8d3c5|Biggest. Hardest. Closest.|The clan of brute close combat. Ghazghkull Thraka, the greatest warlord, is one of them.||
+evilsunz|orks|Evil Sunz|#b3251f,#e0b32c|Red goes faster. Do not argue.|Speed obsessives who paint their vehicles red because it makes them quicker.||
+badmoons|orks|Bad Moons|#e0b52a,#1c1c1c|Rich, loud and overarmed.|Ork teeth are currency, and theirs grow fastest. They spend it on enormous guns.||
+deathskulls|orks|Deathskulls|#2f68a3,#d5d0c1|It was yours. It is theirs now.|Looters and scavengers who consider blue lucky.||
+snakebites|orks|Snakebites|#8a6a3a,#4d6a38|The old ways still kill.|Traditionalists who distrust gadgets and ride monstrous beasts.||
+bloodaxes|orks|Blood Axes|#4f5b3c,#a03028|They use tactics. Other Orks find this disgusting.|Sneaky planners who wear camouflage and will even trade with humans.||
+freebooterz|orks|Freebooterz|#262626,#b88f35|No clan. Many guns. Fine hats.|Ork pirates and exiles who fight for loot.||
+tyranids|xenos|Tyranids|#7a2f55,#d8cfb8|They are not at war with you. They are eating.|A swarm from beyond the galaxy, ruled by one shared mind. It strips worlds of all living matter, then uses it to grow a better swarm.|Leader=The Hive Mind;Known for=Consuming worlds|ultramarines
+behemoth|tyranids|Hive Fleet Behemoth|#2b4a8b,#9b2525|The first warning.|The first recognised fleet, stopped at Macragge at a terrible price for the Ultramarines.||ultramarines
+kraken|tyranids|Hive Fleet Kraken|#d5cbb4,#8f2323|Many tentacles. No centre to strike.|It attacked in scattered waves and struck the Aeldari craftworld Iyanden almost to death.||iyanden,scythes
+leviathan|tyranids|Hive Fleet Leviathan|#6b3f7c,#d9d0be|It came from below.|The vastest fleet yet, rising from beneath the galactic plane. It has assaulted Baal and pushed deep into Imperial space.||bloodangels
+genestealers|tyranids|Genestealer Cults|#5a4478,#a89a5c|They pray for angels. The angels are hungry.|Hidden infection within human worlds. Generations of hybrids prepare an uprising, believing the swarm will save them.||militarum
+necrons|xenos|Necrons|#6f7f7a,#3f9d63|They traded their souls for forever. They want the galaxy back.|An ancient race tricked into metal bodies by star gods. They turned on those gods, broke them, and slept for sixty million years. They are waking.|Ruler=Szarekh, the Silent King;Known for=Self-repairing bodies|mechanicus
+sautekh|necrons|Sautekh Dynasty|#7f8a88,#3a9a55|Conquest, scheduled.|An expanding dynasty led by Imotekh the Stormlord, a brilliant and proud strategist.||
+szarekhan|necrons|Szarekhan Dynasty|#24435a,#b98d45|The throne that sold everyone.|The Silent King's own dynasty. He agreed to the bargain that cost his people their souls.||
+novokh|necrons|Novokh Dynasty|#8a2323,#9aa0a0|They remember blood.|A dynasty of close combat, marked in crimson for the rites of their living past.||
+nihilakh|necrons|Nihilakh Dynasty|#2f7d80,#c9a14a|What is theirs is kept.|Isolated and immensely wealthy guardians of treasure, who defend their worlds without compromise.||
+aeldari|xenos|Aeldari|#3b7f8c,#e4dcc4|They ruled the stars. Then they enjoyed it too much.|A long-lived, psychic people whose decadence created a god that eats their souls. The survivors chose very different ways to escape it.||slaanesh
+craftworlds|aeldari|Craftworlds|#d8d0ba,#3a6e78|A dying people on ships the size of moons.|These Aeldari master one discipline at a time to keep their minds safe. Their dead are kept in crystal, and wake to fight when numbers fail.||
+ulthwe|craftworlds|Ulthwé|#151617,#d9d2be|They see the end. They negotiate with it.|A craftworld near the Eye of Terror, rich in seers. Eldrad Ulthran is the most famous.||
+bieltan|craftworlds|Biel-Tan|#e6e1d2,#2f7347|The empire will be reborn. With you under it.|Militant dreamers of restoration. Their craftworld was fractured by the awakening of the god Ynnead.||ynnari
+saimhann|craftworlds|Saim-Hann|#ab2222,#e8e1d0|Fast, proud and quick to duel.|Wild clans known for their skilled riders and swift jetbikes.||
+iyanden|craftworlds|Iyanden|#e0b02a,#27548c|More dead than living. The dead still march.|Nearly destroyed by Hive Fleet Kraken, it depends on constructs guided by the spirits of its fallen.||kraken
+alaitoc|craftworlds|Alaitoc|#2a5a8e,#e3c33f|You are already in the crosshairs.|Its strict life drives many to wander, so its rangers are exceptional.||
+drukhari|aeldari|Drukhari|#1f3d3b,#6c3b7a|They feed on pain. It keeps them young.|Raiders from the hidden city of Commorragh. They never gave up the old cruelty, and torture others to hold off the death of their own souls.||
+harlequins|aeldari|Harlequins|#a73550,#2d8a86|The dance is a story. You die in the last act.|Warrior-performers who serve the Laughing God and guard forbidden knowledge in the webway.||
+ynnari|aeldari|Ynnari|#8d1f2d,#d6d1c4|Hope, in the shape of a death god.|Followers of the newly stirring god of the dead, led by Yvraine, gathered from every kind of Aeldari.||
+tau|xenos|T'au Empire|#c9813d,#ddd6c4|Join willingly. That is the first offer.|A young, fast-advancing empire with superb guns and battlesuits. They preach the Greater Good, and the unity it demands is not always optional.||
+farsight|tau|Farsight Enclaves|#a92a24,#d8d2c2|The hero who walked away.|A breakaway realm led by Commander Farsight, who lost faith in the empire's ruling caste.||
+kroot|tau|Kroot|#6f6a45,#a87343|They eat the dead, and learn from them.|Mercenary hunters who absorb useful traits from what they consume. Long-standing allies of the T'au.||
+votann|xenos|Leagues of Votann|#b06a2c,#3c4a50|They keep accounts. Every grudge is listed.|The Kin are stocky, cloned descendants of ancient human settlers near the galactic core. They are guided by old thinking machines, and excel at mining, trade and settling scores.||
+thurian|votann|Greater Thurian League|#285a78,#b87b38|The largest league. The longest reach.|Powerful, wealthy and influential among the Kin.||
+transhyp|votann|Trans-Hyperian Alliance|#a8552a,#d5cdb8|They went further than was wise.|Restless explorers and prospectors who push out from the galactic core.||
+`;
+const N={},K={};
+RAW.trim().split('\n').forEach(l=>{const[id,up,name,col,lead,text,facts,rel]=l.split('|');N[id]={id,up,name,col,lead,text,facts:facts?facts.split(';').map(f=>f.split('=')):[],rel:rel?rel.split(','):[]};(K[up]??=[]).push(id)});
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const link=id=>`<a href="#${id}">${N[id].name}</a>`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Questions: [button, record value, reply]
+const Q=[
+['What did you see when you first looked up?',[
+['A ceiling. There was always a ceiling.','Hive world. Level unrecorded.','Billions born below. None counted.'],
+['Smoke, and the fires beneath it.','Forge world. Shift nine.','The furnaces have your lungs already.'],
+['Open sky, and fields without end.','Agri world. Harvest district.','The harvest continues without you.'],
+['Statues. They were looking down.','Shrine world. Lower processional.','They are still looking.']]],
+['What are your hands good for?',[
+['Holding a rifle.','Line infantry','One rifle issued. Return it if able.'],
+['Repairing what is broken.','Vehicle crew','The engine matters. So do you, while it runs.'],
+['Closing wounds.','Field medic','You will run out of bandages first.'],
+['Carrying word.','Vox operator','Stay on the channel. Whatever you hear.']]],
+['One offence is on file. Confirm it.',[
+['I asked why.','Unsanctioned inquiry. Noted. Not forgiven.','No answer was recorded.'],
+['I took more than my ration.','Theft from the war effort.','Eleven grams. The sentence stands.'],
+['I hid someone.','Harbouring. Subject not recovered.','We are still looking.'],
+['I have committed no offence.','False testimony.','That is the offence.']]],
+['What wakes you?',[
+['Laughter, and engines getting closer.','orks','Correct. They are closer.'],
+['Something moving in the walls.','tyranids','The walls have been checked. Twice.'],
+['A voice that knows my name.','chaos','Do not answer it.'],
+['Silence, where there should be none.','necrons','It has been silent for sixty million years.']]],
+['The line is breaking. Your order is to hold.',[
+['I hold.','hold','Order acknowledged.'],
+['I save who I can.','save','Order refused. Deviation recorded.']]]];
+const END={
+orks:{hold:['The gate goes down at dawn. You are behind it. The line lasts eleven more minutes.','They are laughing. Keep firing.'],save:['Four people reach the last transport. You turn back to close the ramp from outside.','Go. I can hear the engines.']},
+tyranids:{hold:['Ammunition ends before they do. The line lasts eleven more minutes.','They are already inside.'],save:['Four people clear the tunnel. You collapse it behind them, from the wrong side.','Do not dig for me.']},
+chaos:{hold:['Your own dead call to you from the wire. You do not answer. The line lasts eleven more minutes.','It sounds like my mother.'],save:['Four people walk out with their minds intact. The voice accepts you instead.','Do not say my name again.']},
+necrons:{hold:['They fall. They stand. They fall. They stand. The line lasts eleven more minutes.','They are getting up again.'],save:['Four people cross the ridge before the green light reaches it. You were the slowest.','Do not look back at the light.']}};
+
+// Sound, made in the browser after the first press
+let ac,on=true;
+const wake=()=>{if(!on)return;try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();const g=ac.createGain();g.gain.value=.025;g.connect(ac.destination);for(const f of[41,55.4]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;const l=ac.createBiquadFilter();l.frequency.value=130;o.connect(l).connect(g);o.start()}}ac.resume()?.catch(()=>{})}catch{}};
+const tone=(f,to,d,v,type='sine')=>{if(!on||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)};
+const tick=()=>tone(900,500,.02,.012,'square'),thud=()=>{tone(105,28,.45,.4);tone(210,40,.12,.09,'square')};
+
+// Terminal
+const term=$('term'),home=term.innerHTML;
+let ans=[],stage='home',run=0,skip=false;
+const wait=ms=>new Promise(r=>{const end=performance.now()+(calm?0:ms),f=()=>skip||performance.now()>=end?r():setTimeout(f,16);f()});
+const store=v=>{try{if(v)localStorage.setItem('muster-1',JSON.stringify(v));return JSON.parse(localStorage.getItem('muster-1'))}catch{return null}};
+const valid=a=>Array.isArray(a)&&a.length<=5&&a.every((v,i)=>Number.isInteger(v)&&Q[i][1][v]);
+async function type(el,text,ms,me){if(calm){el.textContent=text;return}for(let i=1;i<=text.length;i++){if(me!==run)return;el.textContent=text.slice(0,i);if(skip){el.textContent=text;return}if(i%3===0)tick();await wait(/[.,]/.test(text[i-1])?ms*9:ms)}}
+async function lines(list,me){const log=$('log');for(const[t,c='',ms=20]of list){if(me!==run)return;const p=document.createElement('p');p.className=c;log.append(p);await type(p,t,ms,me);await wait(180)}}
+function goHome(){run++;stage='home';ans=[];loss=.12;term.innerHTML=home;const s=store();$('mine').hidden=!(valid(s)&&s.length===5)}
+async function boot(){wake();const me=++run;skip=false;stage='boot';ans=[];loss=.12;term.innerHTML='<div id="log"></div><p class="dim">Press anywhere to skip ahead.</p>';
+await lines([['MUSTER ENGINE WAKING.','',34],['Power: 31 percent. Sufficient.','dim'],['Orbital relay: one of nine responding.','dim'],['Garrison strength: revised downward.','red'],['Identity: unconfirmed.','',34],['Stand up straight.','',50]],me);await wait(500);if(me===run)ask()}
+function ask(note){const me=++run,i=ans.length;skip=false;if(i>4)return result(true);stage='ask';loss=.12+i*.11;
+term.innerHTML=`<div id="log"></div><h2 id="q" tabindex="-1">${Q[i][0]}</h2><div class="opts">${Q[i][1].map((o,j)=>`<button data-a="${j}">${o[0]}</button>`).join('')}</div>${i?'<p style="margin:16px 0 0"><button data-undo>Amend my last answer</button></p>':''}<p class="dim" style="margin-top:14px">Question ${i+1} of 5</p>`;
+$('q').focus({preventScroll:true});if(note)lines([[note.toUpperCase(),'dim',26]],me)}
+function parts(){const[w,r,c,e,h]=ans.map((v,i)=>Q[i][1][v][1]);return{w,r,c,e,h,end:END[e][h],day:3+(ans[0]*5+ans[1]*3+ans[2]*7+ans[3]*2)%19}}
+async function result(show){const me=++run;stage='result';skip=!show;store(ans);const p=parts(),lost=p.h==='save';loss=.68;
+const rows=[['Born',p.w],['Role',p.r],['Offence',p.c],['Projected death',`${N[p.e].name}. Day ${p.day}.`],['Final transmission',`“${p.end[1]}”`]];
+term.innerHTML='<h2 tabindex="-1" id="q">Service record</h2><div class="rec" id="rec"></div><div id="after"></div>';$('q').focus({preventScroll:true});
+const slam=(html,cls='')=>{const d=document.createElement('div');d.className=cls+(skip?'':' hit');d.innerHTML=html;$('rec').append(d);if(!skip){thud();term.classList.remove('shake');void term.offsetWidth;term.classList.add('shake')}};
+for(const[k,v]of rows){await wait(620);if(me!==run)return;slam(`<small>${k}</small><strong${k.startsWith('Proj')?' class="red"':''}>${v}</strong>`)}
+await wait(900);if(me!==run)return;$('rec').insertAdjacentHTML('beforeend',`<span class="seal ${lost?'red':''} ${skip?'':'hit'}">${lost?'Struck from record':'Deployed'}</span>`);if(!skip)thud();
+await wait(700);if(me!==run)return;
+$('after').innerHTML=`<p>${p.end[0]}</p><h2 style="margin:26px 0 12px">Threat briefing: ${N[p.e].name}</h2><p>${N[p.e].lead}</p><div class="row"><button class="go" data-open="${p.e}">Read the enemy file</button><button data-open="militarum">Read about your army</button><button data-copy>Copy my record</button><button data-again>Muster again</button></div>`}
+term.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){skip=true;return}wake();
+if(b.id==='begin'||'again'in b.dataset)boot();
+else if(b.id==='mine'){ans=store();result(true)}
+else if(b.id==='toarch')location.hash='archive';
+else if(b.dataset.a){const i=ans.length,v=+b.dataset.a;ans.push(v);thud();ask(Q[i][1][v][2])}
+else if('undo'in b.dataset){ans.pop();ask()}
+else if(b.dataset.open)location.hash=b.dataset.open;
+else if('copy'in b.dataset){const p=parts(),t=`SERVICE RECORD\nBorn: ${p.w}\nRole: ${p.r}\nOffence: ${p.c}\nProjected death: ${N[p.e].name}. Day ${p.day}.\nFinal transmission: "${p.end[1]}"\nStatus: ${p.h==='save'?'Struck from record':'Deployed'}`;
+(navigator.clipboard?.writeText(t)??Promise.reject()).then(()=>b.textContent='Record copied',()=>say(t))}});
+$('snd').onclick=()=>{on=!on;$('snd').textContent=on?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',on);on?wake():ac?.suspend()};
+
+// Archive
+const path=id=>{const p=[];for(;id;id=N[id].up)p.unshift(id);return p};
+const match=q=>{q=q.toLowerCase().trim();const hit=n=>n.name.toLowerCase().includes(q)?0:JSON.stringify([n.lead,n.text,n.facts]).toLowerCase().includes(q)?1:2;return Object.values(N).map(n=>[hit(n),n.id]).filter(x=>x[0]<2).sort((a,b)=>a[0]-b[0]).map(x=>x[1])};
+let cur='';
+function tree(){const q=$('find').value,open=new Set(path(cur));let h;
+if(q.trim()){const m=match(q);h=m.length?`<ul>${m.map(i=>`<li>${link(i)}`).join('')}</ul>`:'<p>No file found. Try a faction, leader or homeworld.</p>'}
+else{const f=up=>`<ul>${K[up].map(i=>`<li><a href="#${i}"${i===cur?' aria-current="page"':''}>${N[i].name}${K[i]&&!open.has(i)?' +':''}</a>${K[i]&&open.has(i)?f(i):''}`).join('')}</ul>`;h=f('')}
+$('tree').classList.toggle('found',!!q.trim());$('tree').innerHTML=h}
+const kids=l=>`<div class="kids">${l.map(i=>`<div><h3>${link(i)}</h3><p>${N[i].lead}</p>${K[i]?`<div class="sub">${K[i].map(link).join('')}</div>`:''}</div>`).join('')}</div>`;
+function file(id){cur=id;const n=N[id];tree();
+if(!n){$('file').innerHTML=`<h1>Choose your allegiance</h1><p class="lead">${Object.keys(N).length} files. Every one leads to another.</p>${kids(K[''])}<h2>If you do not know where to look</h2><p>For heroes, open ${link('ultramarines')}. For tragedy, ${link('bloodangels')}. For villains who believe they were right, ${link('thousandsons')}. For ordinary people in the worst place imaginable, ${link('krieg')}.</p>`;return}
+const[a,b]=n.col.split(','),sib=K[n.up].filter(i=>i!==id);
+$('file').innerHTML=`<div class="crumb"><a href="#archive">Archive</a>${path(id).slice(0,-1).map(i=>' / '+link(i)).join('')}</div><h1>${n.name}</h1><div class="flag" aria-hidden="true" style="background:linear-gradient(112deg,${a} 68%,${b} 68.2%)"></div><p class="lead">${n.lead}</p><p>${n.text}</p>${n.facts.length?`<dl class="facts">${n.facts.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`:''}${K[id]?`<h2>Within ${n.name}</h2>${kids(K[id])}`:''}${n.rel.length?`<h2>Connected files</h2><div class="sub">${n.rel.map(link).join('')}</div>`:''}${sib.length&&!K[id]?`<h2>Alongside</h2><div class="sub">${sib.map(link).join('')}</div>`:''}`}
+$('find').oninput=tree;
+$('tree').onclick=e=>{if(e.target.closest('a')&&$('find').value){$('find').value='';setTimeout(tree)}};
+function route(first){let h=location.hash.slice(1);const arch=h==='archive'||!!N[h],man=h==='guide';$('guide-view').hidden=!man;$('induction-view').hidden=arch||man;$('archive-view').hidden=!arch;
+document.querySelectorAll('header a').forEach(a=>a.toggleAttribute('aria-current',!man&&(a.hash==='#archive')===arch));
+if(arch){file(N[h]?h:'');if(first!==true)$('file').focus({preventScroll:true})}
+if(man&&first!==true)$('gtop').focus({preventScroll:true});if(first!==true)scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+// Command line
+const say=t=>$('out').textContent=t;
+$('cmd').onsubmit=e=>{e.preventDefault();wake();const raw=$('line').value.trim(),[c,...r]=raw.toLowerCase().split(/\s+/),q=r.join(' ');$('line').value='';
+const show=q=>{const m=match(q);if(m[0]){location.hash=m[0];say(`${N[m[0]].name}. File opened.`)}else say('No file found.')};
+if(!c||c==='help')say('begin: start induction\nopen [name]: open a faction file\nsearch [word]: search every file\nrecord: show your service record\narchive: open the archive\nmanual: open the field manual\nsound: turn sound on or off');
+else if(c==='begin'){location.hash='induction';say('');boot()}
+else if(c==='archive'){location.hash='archive';say('')}
+else if(c==='manual'||c==='guide'){location.hash='guide';say('')}
+else if(c==='sound'){$('snd').click();say($('snd').textContent+'.')}
+else if(c==='record'){const s=store();if(valid(s)&&s.length===5){ans=s;location.hash='induction';result(true);say('')}else say('No record. Report for induction.')}
+else if(c==='open'&&q)show(q);
+else if(c==='search'&&q){location.hash='archive';$('find').value=q;tree();say(`${match(q).length} files contain "${q}".`)}
+else if(c==='why')say('That question is on file.');
+else show(raw)};
+
+$('cmds').innerHTML=[['begin','Start the induction'],['record','Show your last service record'],['archive','Open the archive'],['open fenris','Open the closest matching file'],['search daemon','List every file that mentions a word'],['sound','Turn sound on or off'],['help','List the commands']].map(([c,t])=>`<div><button data-c="${c}">${c}</button><span>${t}</span></div>`).join('');
+$('cmds').onclick=e=>{const c=e.target.dataset.c;if(c){$('line').value=c;$('cmd').requestSubmit()}};
+
+// Planet and rank of conscripts
+let loss=.12,seen=.12;const cv=$('globe'),g=cv.getContext('2d'),P=[];
+for(let i=0;i<1500;i++){const y=1-2*(i+.5)/1500,r=Math.sqrt(1-y*y),a=i*2.39996,x=Math.cos(a)*r,z=Math.sin(a)*r;P.push([x,y,z,Math.sin(x*4+1)+Math.sin(y*5+z*3)+Math.cos(z*4-x*2)>.15,x*.62-y*.38+z*.68])}
+function draw(t){const d=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+g.setTransform(d,0,0,d,0,0);g.fillStyle='#07090b';g.fillRect(0,0,W,H);
+g.fillStyle='#6c7376';for(let i=0;i<70;i++)g.fillRect((i*97.3)%W,(i*53.7)%(H*.8),1,1);
+const R=Math.min(W*.43,H*.4),cx=W/2,cy=H*.49,s=calm?.6:t/9000,c=Math.cos(s),n=Math.sin(s);seen+=(loss-seen)*.04;
+const gr=g.createLinearGradient(cx-R,cy-R,cx+R,cy+R);gr.addColorStop(0,'#34505d');gr.addColorStop(.6,'#101a20');gr.addColorStop(1,'#080b0d');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,R,0,7);g.fill();
+for(const[x,y,z,land,f]of P){const X=x*c+z*n,Z=z*c-x*n;if(Z<0)continue;const lost=f>1-seen*1.5,l=Math.max(.15,(-X*.6-y*.5+Z*.6));if(!land&&!lost)continue;g.globalAlpha=Math.min(1,l+.15);g.fillStyle=lost?'#f0574a':'#e2dcc9';const q=(lost?2.3:1.8)*(.5+Z*.6)*R/150;g.fillRect(cx+X*R,cy+y*R,q,q)}
+g.globalAlpha=1;
+// soldiers: generic greatcoats, round helmets, slung rifles
+const u=H*.2;for(let row=0;row<2;row++){g.fillStyle=row?'#050607':'#171d20';const m=row?6:8;for(let i=0;i<m;i++){const k=u*(row?1.35:.95),x=W*(i+.5)/m,y=H-(row?0:u*.22);
+g.beginPath();g.moveTo(x-k*.25,y);g.lineTo(x-k*.21,y-k*.55);g.quadraticCurveTo(x-k*.18,y-k*.68,x,y-k*.7);g.quadraticCurveTo(x+k*.18,y-k*.68,x+k*.21,y-k*.55);g.lineTo(x+k*.25,y);g.fill();
+g.beginPath();g.arc(x,y-k*.78,k*.095,0,7);g.fill();g.beginPath();g.ellipse(x,y-k*.82,k*.125,k*.13,0,Math.PI,0);g.fill();
+g.lineWidth=k*.035;g.strokeStyle=g.fillStyle;g.beginPath();g.moveTo(x+k*.1,y-k*.45);g.lineTo(x+k*.25,y-k*1.12);g.stroke()}}}
+let last=0;const loop=t=>{if(t-last>33&&!$('induction-view').hidden&&!document.hidden){last=t;draw(t)}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+
+const start=d=>{if(valid(d?.ans)&&d.stage!=='home'){ans=d.ans;ans.length===5?result(false):ask()}else goHome();route(true)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({ans,stage}));hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script></body></html>
