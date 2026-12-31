@@ -4,4 +4,5 @@ window.VERSIONS = [
   { folder: "1", date: "October 2026" },
   { folder: "2", date: "December 2026" },
   { folder: "3", date: "December 2026" },
+  { folder: "4", date: "December 2026" },
 ];

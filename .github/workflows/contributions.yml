@@ -1,0 +1,32 @@
+# Refreshes the contribution graph on the site once a day. The numbers go to the separate
+# "data" branch, so this never touches the site itself or adds commits to main.
+name: Contribution graph
+
+on:
+  schedule:
+    - cron: "40 20 * * *" # 02:10 in India
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/scripts/contributions.py", ".github/workflows/contributions.yml"]
+
+permissions:
+  contents: write
+
+concurrency: contributions
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir /tmp/data
+          python3 .github/scripts/contributions.py "$GITHUB_REPOSITORY_OWNER" /tmp/data/contributions.json
+      - name: Publish to the data branch
+        run: |
+          git switch --orphan data
+          cp /tmp/data/contributions.json .
+          git add contributions.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update contributions"
+          git push --force origin data

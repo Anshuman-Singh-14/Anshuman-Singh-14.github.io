@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anshuman Singh</title>
-<meta name="description" content="Computer science student at VIT-AP University, working on software and security.">
+<meta name="description" content="Final-year computer science student at VIT-AP University. Desktop apps, a fine-tuned language model and security tools, each shown working.">
 <link rel="canonical" href="https://sanmuhansingh.me/">
 <meta property="og:title" content="Anshuman Singh">
-<meta property="og:description" content="I build software, then figure out how to break it.">
+<meta property="og:description" content="SentinelLite, Dayloom, kardo and more, each shown working.">
 <meta property="og:url" content="https://sanmuhansingh.me/">
 <meta property="og:image" content="https://sanmuhansingh.me/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -72,37 +72,41 @@ section{padding-block:56px}
 .panel{background:rgba(var(--rgb),.06);box-shadow:inset 0 0 0 1px var(--rule)}
 .top-al{align-items:start}
 
-.ask{display:flex;gap:8px;padding:24px 24px 0}
-.ask input{flex:1;min-width:0;height:48px;padding:0 16px;border:0;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px rgba(var(--rgb),.6)}
-.pre{display:flex;flex-wrap:wrap;gap:0 24px;padding:8px 24px 16px}
-.pre button{background:none;border:0;padding:4px 0;color:var(--dim)}
-.pre button:hover{color:var(--core)}
-.track{position:relative;height:88px;overflow:hidden;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(var(--rgb),.13))}
-.track::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:rgba(var(--rgb),.7)}
-#shot{position:absolute;bottom:32px;left:24px;width:24px;height:24px;z-index:2;border-radius:50%;background:radial-gradient(circle,#fff 0 24%,var(--core) 40%,var(--light) 64%,transparent 72%);box-shadow:0 0 48px 12px rgba(var(--rgb),.35)}
-.gate{position:absolute;inset:0 auto 0;width:2px;background:var(--light);transform-origin:top;transition:transform .2s cubic-bezier(.4,0,.2,1),background-color .1s,box-shadow .1s}
-.gate.open{transform:scaleY(.08)}
-.gate.shut{background:var(--stop);box-shadow:0 0 28px 4px rgba(255,80,95,.6)}
-.names{position:relative;height:40px;padding:0;list-style:none}
-.names li{position:absolute;top:8px;transform:translateX(-50%)}
-.say{padding:16px 24px 24px;min-height:104px}
-.say strong{display:block}
-.say.no strong{color:var(--stop)}.say.yes strong{color:var(--core)}
-.note{margin-top:16px}
+/* projects: words beside a recording */
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:24px 48px;align-items:start;padding-block:56px}
+.proj+.proj{border-top:1px solid var(--rule)}
+.proj h3{margin-bottom:12px}
+.proj p+p{margin-top:12px}
+.proj .links{margin-top:20px}
+.proj figure{margin:0}
+.shot{display:block;width:100%;height:auto;background:#0E0A16;box-shadow:0 0 0 1px var(--rule),0 24px 80px -24px rgba(var(--rgb),.35)}
+figcaption{display:flex;gap:24px;justify-content:space-between;margin-top:12px}
+figcaption button{flex:none;background:none;border:0;padding:0;color:var(--dim);text-decoration:underline;text-decoration-color:rgba(var(--rgb),.75);text-underline-offset:5px}
+figcaption button:hover{color:var(--core)}
+.term{padding:24px;min-height:392px;display:flex;flex-direction:column;gap:24px}
+.term .out{font:400 17px/28px ui-monospace,Menlo,Consolas,monospace;min-height:120px;overflow-wrap:anywhere}
+.term .out b{color:var(--core);font-weight:400}
+.term .out p+p{margin-top:8px}#logs{min-height:300px}#logs .out{font-size:15px;line-height:25px;min-height:176px}#logs .out p+p{margin-top:16px}
+.tries{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tries button{background:rgba(var(--rgb),.1);border:0;padding:8px 12px;color:var(--text);text-align:left}
+.tries button:hover{background:rgba(var(--rgb),.22)}
+.tries button[aria-pressed=true]{background:rgba(var(--rgb),.34)}
 
-.demo{margin-top:24px}
-.tabs{display:flex;border:0;padding:0;border-bottom:1px solid var(--rule)}
-.tabs label{flex:1;text-align:center;position:relative;padding:12px 4px;color:var(--dim)}
-.tabs input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-.tabs label:has(:checked){color:var(--core);box-shadow:inset 0 -2px var(--light)}
-.tabs label:has(:focus-visible){outline:2px solid var(--core);outline-offset:-4px}
-.demo pre{font:400 16px/24px ui-monospace,Menlo,Consolas,monospace;padding:16px 24px;min-height:104px;white-space:pre-wrap;overflow-wrap:anywhere}
-.row{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:0 24px 24px}
-.row .btn{padding:8px 16px}
-.row span{flex:1 1 220px}
-.wireline{display:flex;align-items:center;gap:16px;padding:24px}
-.wire{flex:1;height:2px;background:var(--light);transition:.15s}
-.cut .wire{background:linear-gradient(90deg,var(--stop) 40%,transparent 0 60%,var(--stop) 0)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin:32px 0 56px}
+.pair article{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:12px}
+.pair figure{margin:12px 0 0}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;list-style:none;padding:0;margin-top:32px}
+.certs a{display:block;text-decoration:none}
+.certs img{display:block;width:100%;aspect-ratio:7/5;object-fit:cover;object-position:top;margin-bottom:16px;box-shadow:0 0 0 1px var(--rule);transition:box-shadow .2s}
+.certs a:hover img{box-shadow:0 0 0 2px var(--light)}
+.certs strong{display:block;line-height:26px;margin-bottom:4px}
+
+/* contribution graph */
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:20px repeat(7,auto);grid-auto-columns:minmax(0,1fr);gap:3px;margin-top:32px}
+.cal>*{grid-column:var(--w)}
+.cal i{display:block;aspect-ratio:1;background:rgba(var(--rgb),.1)}
+.cal i[data-l="1"]{background:rgba(var(--rgb),.34)}.cal i[data-l="2"]{background:rgba(var(--rgb),.56)}.cal i[data-l="3"]{background:rgba(var(--rgb),.8)}.cal i[data-l="4"]{background:var(--core)}
+.cal span{grid-row:1;font-size:14px;line-height:16px;color:var(--dim);white-space:nowrap;width:0}
 
 .mail{font-weight:700;font-size:clamp(21px,3vw,32px);line-height:40px;letter-spacing:-.022em;overflow-wrap:anywhere}
 #contact .links{margin-top:16px}
@@ -144,92 +148,117 @@ input[type=range]{accent-color:var(--light);width:112px}
  .grid{grid-template-columns:minmax(0,1fr);row-gap:16px}
  h2{line-height:40px}h3{line-height:32px}
  .rows .grid{row-gap:8px}
- .top b{font-size:24px}.top nav{gap:20px}.top{padding-block:24px}
- .ask,.say{padding-inline:16px}.pre{padding-inline:16px}
- .ask{padding-top:16px}.names{font-size:15px}
+ .top b{font-size:22px;white-space:nowrap}.top nav{gap:16px}.top .wide{display:none}.top{padding-block:24px}
+ .proj{grid-template-columns:minmax(0,1fr);padding-block:40px}.term{padding:16px;min-height:440px}#logs{min-height:400px}
+ .pair{grid-template-columns:minmax(0,1fr);gap:40px}.certs{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}.certs strong{font-size:16px;line-height:22px}
+ .cal .old{display:none}.cal>*{grid-column:var(--m)}
  .btn{padding-inline:12px}.act{gap:8px}.top-al{row-gap:24px}
  #past{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px}#past a,#past img{width:100%}#past img{height:auto;aspect-ratio:8/5}
  .seq{padding:16px;width:100%}
  .lane{grid-template-columns:48px repeat(8,minmax(0,1fr))}.lane button:nth-child(n+10){display:none}.lane button{height:32px}
 }
+@media(max-width:360px){.top{font-size:16px}.top b{font-size:19px}.top nav{gap:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="stage" id="stage">
   <canvas id="city" aria-hidden="true"></canvas>
-  <div class="wrap top"><b>Anshuman Singh</b><nav aria-label="Sections"><a href="#work">Work</a><a href="#contact">Contact</a></nav></div>
+  <div class="wrap top"><b>Anshuman Singh</b><nav aria-label="Sections"><a href="#work">Projects</a><a class="wide" href="#certificates">Certificates</a><a href="#contact">Contact</a></nav></div>
   <div class="wrap hero">
     <h1 id="line">I build software,<br> then figure out<br> how to break it.</h1>
-    <p>Computer science student at VIT-AP University, working on software and security.</p>
-    <div class="act"><a class="btn" href="resume/Anshuman_Singh_Resume_Dec2026.pdf">Résumé, December 2026</a><button class="btn quiet" id="go">Break it</button></div>
+    <p>Final-year computer science student at VIT-AP University. Available for full-time internships from January 2027.</p>
+    <div class="act"><a class="btn" href="#work">See my projects</a><a class="btn quiet" href="resume/Anshuman_Singh_Resume_Jan2027.pdf">Résumé</a><button class="btn quiet" id="go">Break it</button></div>
   </div>
 </header>
 
 <main>
 <section id="work"><div class="wrap">
-  <div class="grid"><h2>SentinelLite</h2><p>A defensive security toolkit that checks domains, servers and logs, then explains each problem and how to fix it.</p></div>
-  <div class="grid block top-al">
-    <div class="meta small"><p>Capstone project, team of four</p><p class="dim">Python, FastAPI, React, SQLite, Docker</p><div class="links"><a href="https://sentinellite.com">Open the site</a><a href="https://github.com/Anshuman-Singh-14/sentinel-lite">Read the code</a></div></div>
-    <div>
-      <form class="panel" id="rig">
-        <div class="ask"><input id="host" aria-label="Target to scan" value="192.168.1.10" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="253"><button class="btn">Scan</button></div>
-        <div class="pre small"><button type="button">sanmuhansingh.me</button><button type="button">localhost</button><button type="button">169.254.169.254</button><button type="button">someone-else.com</button></div>
-        <div class="track" id="track" aria-hidden="true"><div id="shot"></div></div>
-        <ol class="names small" id="names"><li>Format</li><li>Public</li><li>Approved</li><li>Rate</li></ol>
-        <div class="say small" id="say" role="status"><strong>Every target has to pass four checks</strong>Pick one or type your own, then scan.</div>
-      </form>
-      <p class="note small dim">A simulation that runs in your browser and scans nothing. It follows the real tool's rules, with this website as the only approved target.</p>
-    </div>
-  </div>
+  <h2>Projects</h2>
+  <article class="proj"><div><h3>SentinelLite</h3>
+    <p>I built SentinelLite, a security toolkit that checks domains, servers and logs, then explains each problem and how to fix it. It was a four-person capstone, and it's live.</p><p>The log analyzer spots password guessing, spraying and username probing. The port scanner refuses private addresses, so nobody can use it to look inside a network.</p>
+    <p class="small dim">React, Python, FastAPI, SQLite, Docker, Nginx</p>
+    <div class="links small"><a href="https://sentinellite.com">Live site</a><a href="https://github.com/Anshuman-Singh-14/sentinel-lite">Code</a></div></div>
+    <figure><video class="shot" src="assets/projects/sentinel-lite.mp4" poster="assets/projects/sentinel-lite.webp" width="960" height="640" muted loop playsinline preload="none" aria-label="Uploading a server log to SentinelLite, which finds a password guessing attack that succeeded"></video><figcaption class="small dim"><span>Finding a break-in in a made-up server log.</span><button type="button" class="hold">Pause</button></figcaption></figure></article>
+  <article class="proj"><div><h3>Dayloom</h3>
+    <p>A planner for Windows that understands plain sentences. Type or say what you have to do, and it becomes a task with a time and a reminder.</p><p>I built it from four separate libraries, for speech, understanding, notifications and the glass window. By default, speech and tasks never leave your PC.</p>
+    <p class="small dim">Python, FastAPI, React, TypeScript, SQLite</p>
+    <div class="links small"><a href="https://github.com/Anshuman-Singh-14/dayloom/releases/latest">Download</a><a href="https://github.com/Anshuman-Singh-14/dayloom">Code</a></div></div>
+    <figure><video class="shot" src="assets/projects/dayloom.mp4" poster="assets/projects/dayloom.webp" width="960" height="640" muted loop playsinline preload="none" aria-label="Typing a sentence into Dayloom, which turns it into a task and shows it in the week view"></video><figcaption class="small dim"><span>One sentence becomes a task in the week.</span><button type="button" class="hold">Pause</button></figcaption></figure></article>
+  <article class="proj"><div><h3>kardo and bolchaal</h3>
+    <p>Tell your PC what to do in Hinglish. bolchaal is the language model that understands the sentence, and kardo is the app that carries it out, asking first before anything risky.</p><p>I fine-tuned bolchaal on my own graphics card with 12,000 examples. On a 142-command test, exact answers went from 18% to 86%.</p>
+    <p class="small dim">Python, Qwen2.5-1.5B, LoRA, Ollama, Whisper. In development.</p>
+    <div class="links small"><a href="https://github.com/Anshuman-Singh-14/kardo">kardo code</a><a href="https://github.com/Anshuman-Singh-14/bolchaal">bolchaal code</a></div></div>
+    <figure><div class="panel term" id="term"><div class="out" id="said" aria-live="off"></div><div class="tries small" id="tries"></div></div><figcaption class="small dim"><span>The model's real answers, recorded. Pick a sentence.</span><button type="button" class="hold">Pause</button></figcaption></figure></article>
+  <article class="proj"><div><h3>Vinylocity</h3>
+    <p>A music player for Windows, for people who keep their own collection. The whole window takes its colours from the album cover, and the record, lyrics and visuals move with the song.</p><p>It also finds duplicates and FLACs that were probably made from MP3s, and suggests what to play next without sending anything online. It runs on frostpane and logloom, below.</p>
+    <p class="small dim">Python, React, TypeScript, SQLite, mpv</p>
+    <div class="links small"><a href="https://github.com/Anshuman-Singh-14/vinylocity/releases/latest">Download</a><a href="https://github.com/Anshuman-Singh-14/vinylocity">Code</a></div></div>
+    <figure><video class="shot" src="assets/projects/vinylocity.mp4" poster="assets/projects/vinylocity.webp" width="1080" height="720" muted loop playsinline preload="none" aria-label="Opening an album in Vinylocity, then the full view with a turning record and lyrics"></video><figcaption class="small dim"><span>Playing a made-up album, without sound.</span><button type="button" class="hold">Pause</button></figcaption></figure></article>
+  <article class="proj"><div><h3>frostpane</h3>
+    <p>Glass windows for Windows 11 apps. Windows only offers one fixed blur, so I layered it to allow anything from clear to fully frosted.</p><p>It works with Tkinter and web-based apps, and Dayloom uses it for its window.</p>
+    <p class="small dim">Python, Windows DWM API, CSS</p>
+    <div class="links small"><a href="https://github.com/Anshuman-Singh-14/frostpane">Code</a></div></div>
+    <figure><video class="shot" src="assets/projects/frostpane.mp4" poster="assets/projects/frostpane.webp" width="960" height="640" muted loop playsinline preload="none" aria-label="A glass window over a city skyline, with its blur sliding from 0 to 100 and back"></video><figcaption class="small dim"><span>The blur moving from 0 to 100 and back.</span><button type="button" class="hold">Pause</button></figcaption></figure></article>
+  <article class="proj"><div><h3>logloom</h3>
+    <p>A logging library for Python and JavaScript. Passwords, tokens and any secret you register are removed before anything is written.</p><p>A browser extension and its backend can share one set of logs, and a trace ID follows a request across both.</p>
+    <p class="small dim">Python, JavaScript, no required dependencies</p>
+    <div class="links small"><a href="https://github.com/Anshuman-Singh-14/logloom">Code</a></div></div>
+    <figure><div class="panel term" id="logs"><div class="out"><p><b>log.info</b>("login.request", user="asha", password="hunter2", status=200)</p><p id="logged"></p></div><div class="tries small" id="formats"></div></div><figcaption class="small dim"><span>Real output, with the password removed. Pick a format.</span></figcaption></figure></article>
 </div></section>
 
 <section><div class="wrap">
-  <div class="grid"><h2>Other projects</h2><p>Two Python apps from 2025, each with a small demo of the idea behind it.</p></div>
+  <h2>Smaller tools</h2>
+  <div class="pair">
+    <article><h3>Training Tracker</h3><p>Plots any training log live, next to how hard the PC is working.</p><div class="links small"><a href="https://github.com/Anshuman-Singh-14/training-tracker">Code</a></div><figure><video class="shot" src="assets/projects/training-tracker.mp4" poster="assets/projects/training-tracker.webp" width="1350" height="874" muted loop playsinline preload="none" aria-label="Training Tracker drawing accuracy and loss curves as a log file grows"></video><figcaption class="small dim"><span>Following a sample log.</span><button type="button" class="hold">Pause</button></figcaption></figure></article>
+    <article><h3>RAM Tracker</h3><p>Shows which apps use your memory, and frees some with one button.</p><div class="links small"><a href="https://github.com/Anshuman-Singh-14/ram-tracker">Code</a></div><figure><img class="shot" src="assets/projects/ram-tracker.webp" width="1419" height="897" loading="lazy" alt="RAM Tracker, with memory over time on the left and a list of apps on the right"><figcaption class="small dim"><span>Shown with sample numbers.</span></figcaption></figure></article>
+  </div>
   <div class="rows">
-    <article class="grid"><h3>Learning platform</h3><div>
-      <p>A learning management system with one interface in front of four kinds of storage. Change where the data lives and nothing else has to know. Roles and input checks stop bad data before it's written.</p>
-      <div class="panel demo">
-        <fieldset class="tabs small" id="tabs" aria-label="Storage type"><label><input type="radio" name="st" value="0" checked>Text</label><label><input type="radio" name="st" value="1">CSV</label><label><input type="radio" name="st" value="2">Binary</label><label><input type="radio" name="st" value="3">MySQL</label></fieldset>
-        <pre id="rec"></pre>
-        <div class="row small"><button class="btn quiet" id="bad">Send bad data</button><span id="lms" role="status">Same record, different storage.</span></div>
-      </div></div></article>
-    <article class="grid"><h3>Wi-Fi login tool</h3><div>
-      <p>Signs in to networks that use a login page, copes when the page changes, and reconnects when the session drops. Built with Selenium and Tkinter.</p>
-      <div class="panel demo" id="net">
-        <div class="wireline small"><span>Laptop</span><div class="wire"></div><span>Internet</span></div>
-        <div class="row small"><button class="btn quiet" id="cut">Cut the connection</button><span id="net-say" role="status">Connected.</span></div>
-      </div></div></article>
+    <div class="grid"><h3><a href="https://github.com/Anshuman-Singh-14/cinelocity">Cinelocity</a></h3><p>Vinylocity's sister app, a video player and library for your own films and shows.</p></div>
+    <div class="grid"><h3><a href="https://github.com/Anshuman-Singh-14/earshot">earshot</a></h3><p>Speech to text and wake words in Python, all on your own computer.</p></div>
+    <div class="grid"><h3><a href="https://github.com/Anshuman-Singh-14/switchboard">switchboard</a></h3><p>Turns a sentence like “gym every monday at 7 am” into an action a program can run.</p></div>
+    <div class="grid"><h3>Learning platform</h3><p>A learning management system from 2025 with one interface over text, CSV, binary and MySQL storage.</p></div>
+    <div class="grid"><h3>Wi-Fi login tool</h3><p>Signs in to networks that use a login page and reconnects when the session drops. Also from 2025.</p></div>
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <h2>What I do</h2>
-  <div class="rows">
-    <div class="grid"><h3>Software</h3><p>Python back ends, React front ends and the plumbing between them.</p></div>
-    <div class="grid"><h3>Security</h3><p>Scanners, log analysis and a habit of asking how a thing will fail.</p></div>
-    <div class="grid"><h3>Teaching</h3><p>Led Git and GitHub workshops and helped host NVIDIA sessions on GPU programming.</p></div>
-  </div>
+<section id="activity"><div class="wrap">
+  <div class="grid"><h2>On GitHub</h2><p id="cal-sum"><a href="https://github.com/Anshuman-Singh-14">See my contributions on GitHub</a></p></div>
+  <div class="cal" id="cal" role="img" hidden></div>
+</div></section>
+
+<section id="certificates"><div class="wrap">
+  <h2>Certificates</h2>
+  <!-- To add one: put NAME.webp (1600 wide) and NAME-small.webp (640 wide) in assets/certificates/ and copy a line. -->
+  <ul class="certs">
+    <li><a href="assets/certificates/hedera-developer.webp"><img src="assets/certificates/hedera-developer-small.webp" loading="lazy" alt=""><strong>Hedera Certified Developer Associate</strong><span class="small dim">The Hashgraph Association, July 2026</span></a></li>
+    <li><a href="assets/certificates/hedera-foundation.webp"><img src="assets/certificates/hedera-foundation-small.webp" loading="lazy" alt=""><strong>Hedera Certified Foundation</strong><span class="small dim">The Hashgraph Association, July 2026</span></a></li>
+    <li><a href="assets/certificates/mastercard.webp"><img src="assets/certificates/mastercard-small.webp" loading="lazy" alt=""><strong>Mastercard Cybersecurity Job Simulation</strong><span class="small dim">Forage, October 2026</span></a></li>
+    <li><a href="assets/certificates/deloitte.webp"><img src="assets/certificates/deloitte-small.webp" loading="lazy" alt=""><strong>Deloitte Cyber Job Simulation</strong><span class="small dim">Forage, July 2026</span></a></li>
+    <li><a href="assets/certificates/linkedin-generative-ai.webp"><img src="assets/certificates/linkedin-generative-ai-small.webp" loading="lazy" alt=""><strong>Generative AI: From Prompts to Partnership</strong><span class="small dim">LinkedIn Learning, December 2026</span></a></li>
+    <li><a href="assets/certificates/be10x.webp"><img src="assets/certificates/be10x-small.webp" loading="lazy" alt=""><strong>AI Tools Workshop</strong><span class="small dim">be10X, December 2026</span></a></li>
+  </ul>
 </div></section>
 
 <section><div class="wrap">
-  <h2>For the record</h2>
+  <h2>Background</h2>
   <div class="rows">
-    <div class="grid"><h3>Tools</h3><p>Python, TypeScript and SQL, with FastAPI, React, Docker, MySQL and Linux.</p></div>
-    <div class="grid"><h3>Mastercard</h3><p>Cybersecurity virtual internship. Analysed simulated phishing and designed training for high-risk teams.</p></div>
-    <div class="grid"><h3>Deloitte</h3><p>Technology consulting virtual internship. Cloud architecture, design trade-offs and security reviews.</p></div>
+    <div class="grid"><h3>Education</h3><p>B.Tech in Computer Science and Engineering, VIT-AP University, 2023 to 2027.</p></div>
+    <div class="grid"><h3>Security</h3><p>Wireshark, Nmap, Burp Suite and log analysis. Reached level 30 of the Bandit wargame on OverTheWire.</p></div>
+    <div class="grid"><h3>Software</h3><p>Python, TypeScript, Java, C++ and SQL, with FastAPI, React, Docker, Nginx, MySQL and Linux.</p></div>
+    <div class="grid"><h3>Teaching</h3><p>Led a Git workshop for around 50 people and helped host an NVIDIA GPU workshop for around 60.</p></div>
   </div>
 </div></section>
 </main>
 
 <footer><section id="contact" style="padding-bottom:0"><div class="wrap">
   <div class="grid"><h2>Contact</h2><div><a class="mail" href="mailto:anshuman.singh.pr@gmail.com">anshuman.singh.pr@gmail.com</a>
-    <div class="links"><a href="https://github.com/Anshuman-Singh-14">GitHub</a><a href="https://linkedin.com/in/anshuman-singh-in">LinkedIn</a><a href="resume/Anshuman_Singh_Resume_Dec2026.pdf">Résumé</a></div></div></div>
+    <div class="links"><a href="https://github.com/Anshuman-Singh-14">GitHub</a><a href="https://linkedin.com/in/anshuman-singh-in">LinkedIn</a><a href="resume/Anshuman_Singh_Resume_Jan2027.pdf">Résumé</a></div></div></div>
   <div class="grid block top-al small" id="old" hidden style="margin-top:56px"><p class="dim">Earlier versions of this site</p><ul id="past"></ul></div>
   <div class="grid" id="deck" hidden><span></span><div class="panel seq small">
     <div class="ctl"><button class="tape" id="play" aria-label="Play"></button><button id="shuffle">New pattern</button><button id="clear">Clear</button><label>Tempo<input type="range" id="bpm" min="80" max="174" value="116"></label></div>
     <div id="seq"></div></div></div>
-  <div class="base small dim"><span>© 2026 Anshuman Singh</span><button class="tape" id="tape" aria-label="Side A" aria-expanded="false" aria-controls="deck"></button></div>
+  <div class="base small dim"><span>© Anshuman Singh</span><button class="tape" id="tape" aria-label="Side A" aria-expanded="false" aria-controls="deck"></button></div>
 </div></section></footer>
 <div id="tell" role="status"></div>
 
@@ -434,45 +463,46 @@ addEventListener("keydown",e=>{if(e.target.matches("input[type=text],input:not([
 console.log("%cYou looked.","font-size:18px;color:#A874FF");console.log("Four words do something if you type them on the page: a rockerboy with a chrome arm, an assassin from Florence, the One, and what the sons of Sanguinius fight every day.");
 
 
-/* ========== scanner checks (same rules as the README) ========== */
-const track=$("#track"),shot=$("#shot"),say=$("#say"),host=$("#host"),at=[20,43,66,88],gates=at.map((p,i)=>{const g=document.createElement("div");g.className="gate";g.style.left=`calc(${p}% - 1px)`;track.append(g);$("#names").children[i].style.left=p+"%";return g});
-const approved=["sanmuhansingh.me"],times=[];
-const four=h=>{const m=h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);return m&&m.slice(1).map(Number)};
-function judge(h){
-  const ip=four(h);
-  if(!h)return[0,"Enter a target","Type a hostname or IPv4 address."];
-  if(ip?ip.some(n=>n>255):!(h==="localhost"||/^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])$/.test(h)))
-    return[0,"Stopped at format","That isn't a hostname or IPv4 address, so it never reaches the scanner. Leave out https:// and paths."];
-  if(h==="localhost"||ip&&(ip[0]===0||ip[0]===10||ip[0]===127||ip[0]>=224||ip[0]===192&&ip[1]===168||ip[0]===172&&ip[1]>15&&ip[1]<32||ip[0]===169&&ip[1]===254||ip[0]===100&&ip[1]>63&&ip[1]<128))
-    return[1,"Stopped: not a public address",h==="169.254.169.254"?"Cloud servers keep credentials at this address, so scanners get tricked into fetching it.":"This points inside the network. Allowing it would let a stranger look around in there."];
-  if(/(^|\.)sentinellite\.com$/.test(h))return[1,"Stopped: that's the scanner itself","It never scans the server it runs on."];
-  if(!approved.includes(h))return[2,"Stopped: nobody approved this","It's a real public target, but an admin hasn't confirmed you're allowed to test it."];
-  const now=Date.now();while(times.length&&now-times[0]>6e4)times.shift();
-  if(times.length>=10)return[3,"Stopped: slow down","Ten scans a minute is the limit, even for approved targets."];
-  times.push(now);return[4,"Cleared to scan","Even now it's held to 100 ports, 50 connections at a time and a 2-second timeout."]}
-let run=0;
-async function fire(){
-  const id=++run,h=host.value.trim().toLowerCase().replace(/\.$/,""),[stop,t,why]=judge(h),w=track.clientWidth,s=shot.offsetWidth,x0=w*.03;
-  gates.forEach(g=>g.className="gate");shot.getAnimations().forEach(a=>a.cancel());say.className="say";say.innerHTML="<strong>Checking</strong>";
-  let x=x0;const turn=v=>`translateX(${v-x0}px) rotate(${(v-x0)/(s/2)}rad)`;
-  const go2=async(v,ms,e="linear")=>{const a=shot.animate([{transform:turn(x)},{transform:turn(v)}],{duration:calm?0:ms,easing:e,fill:"forwards"});x=v;try{await a.finished}catch{}};
-  for(let i=0;i<4;i++){
-    const edge=w*at[i]/100-6-s;
-    if(i===stop){await go2(edge,230);if(id!==run)return;gates[i].classList.add("shut");await go2(Math.max(x0-10,edge-w*.04),300,"cubic-bezier(.1,.7,.3,1)");break}
-    await go2(edge-8,230);if(id!==run)return;gates[i].classList.add("open");await wait(90);if(id!==run)return}
-  if(stop===4)await go2(w-s-6,260,"ease-out");
-  if(id!==run)return;
-  say.className="say "+(stop===4?"yes":"no");const b=document.createElement("strong");b.textContent=t;say.replaceChildren(b,why)}
-$("#rig").onsubmit=e=>{e.preventDefault();fire()};
-document.querySelectorAll(".pre button").forEach(b=>b.onclick=()=>{host.value=b.textContent;fire()});
+/* ========== recordings: play only while on screen, and never if motion is unwanted ========== */
+const watch=(el,on,off)=>new IntersectionObserver(e=>e[e.length-1].isIntersecting?on():off(),{threshold:.35}).observe(el);
+document.querySelectorAll("video.shot").forEach(v=>{const b=v.closest("figure").querySelector(".hold");let held=calm;
+  const show=()=>b.textContent=held?"Play":"Pause",play=()=>{if(!held)v.play().catch(e=>{if(e.name==="NotAllowedError"){held=true;show()}})};
+  b.onclick=()=>{held=!held;show();held?v.pause():play()};show();watch(v,play,()=>v.pause())});
 
-/* ========== smaller demos ========== */
-const recs=["id: 14\nname: Asha Rao\nrole: student","id,name,role\n14,Asha Rao,student","0e 00 08 41 73 68 61 20 52 61 6f\n07 73 74 75 64 65 6e 74","INSERT INTO users (id, name, role)\nVALUES (14, 'Asha Rao', 'student');"],rec=$("#rec"),lms=$("#lms");
-rec.textContent=recs[0];
-$("#tabs").onchange=e=>{rec.textContent=recs[e.target.value];lms.textContent="Same record, different storage."};
-$("#bad").onclick=()=>{lms.textContent="Rejected: “superuser” isn't a role. Nothing was written."};
-const cut=$("#cut"),ns=$("#net-say"),net=$("#net");
-cut.onclick=async()=>{if(cut.ariaDisabled==="true")return;cut.ariaDisabled="true";net.classList.add("cut");ns.textContent="Connection lost.";await wait(900);ns.textContent="Login page found. Signing in…";await wait(1000);net.classList.remove("cut");ns.textContent="Back online.";cut.ariaDisabled="false"};
+/* ========== kardo: answers recorded from the bolchaal model ========== */
+{const T=[["yt pe kesariya laga","music_play what=kesariya where=yt","Plays the first YouTube result."],
+  ["obs khol ke replay buffer chalu kar","open_app app=obs ; buffer_start","Two steps, in order."],
+  ["ye photos 50% kar ke zip kar do","resize_images files=photos size=50% ; zip_files","Makes smaller copies, then zips them."],
+  ["yaar laptop off kar de, sone ja raha hu","shutdown","Risky, so kardo asks first."],
+  ["pc band mat karna","none","“Mat” means don't, so nothing happens."],
+  ["band karo","clarify","Close what? It asks instead of guessing."]];
+ const said=$("#said"),term=$("#term"),hold=term.closest("figure").querySelector(".hold");let n=0,held=calm,vis=false,run=0;
+ const line=(tag,text)=>{const p=document.createElement("p"),b=document.createElement("b");b.textContent=tag+" ";p.append(b,text);return p};
+ const btns=T.map(([t],i)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{held=true;label();show(i,true)};$("#tries").append(b);return b});
+ const label=()=>hold.textContent=held?"Play":"Pause";
+ async function show(i,quick){const id=++run,[t,a,why]=T[n=i];btns.forEach((b,k)=>b.setAttribute("aria-pressed",k===i));said.setAttribute("aria-live",quick?"polite":"off");
+   if(!quick)for(let k=1;k<=t.length;k++){said.replaceChildren(line(">",t.slice(0,k)));await wait(38);if(id!==run)return}
+   said.replaceChildren(line(">",t),line("=",a),line(" ",why));
+   if(held||!vis)return;await wait(3200);if(id===run&&!held&&vis)show((i+1)%T.length)}
+ hold.onclick=()=>{held=!held;label();held?show(n,true):show((n+1)%T.length)};label();show(0,true);
+ watch(term,()=>{if(vis)return;vis=true;if(!held)show(n)},()=>{vis=false})}
+
+/* ========== logloom: the same record in its three formats, copied from a real run ========== */
+{const F={Text:"2026-12-31T14:43:51.071Z INFO     server/network login.request user=asha password=[REDACTED] status=200 trace=a1b2c3",
+  logfmt:"ts=2026-12-31T14:43:51.070Z level=info channel=network event=login.request source=server session=d38d41b0 thread=MainThread trace=a1b2c3 data.user=asha data.password=[REDACTED] data.status=200 seq=1",
+  JSON:'{"ts":"2026-12-31T14:43:51.069Z","level":"info","channel":"network","event":"login.request","source":"server","session":"4c583937","thread":"MainThread","trace":"a1b2c3","data":{"user":"asha","password":"[REDACTED]","status":200},"seq":1}'};
+ const out=$("#logged"),all=Object.keys(F).map(k=>{const b=document.createElement("button");b.type="button";b.textContent=k;b.onclick=()=>{all.forEach(x=>x.setAttribute("aria-pressed",x===b));const[l,r]=F[k].split("[REDACTED]"),m=document.createElement("b");m.textContent="[REDACTED]";out.replaceChildren(l,m,r)};$("#formats").append(b);return b});all[0].click()}
+
+/* ========== contribution graph: refreshed daily on the "data" branch, with a saved copy here ========== */
+{const get=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject()),day=864e5;
+ const draw=d=>{const cal=$("#cal"),max=Math.max(...d.counts),t0=Date.parse(d.start),weeks=Math.ceil(d.counts.length/7),out=[];let month=-1,last=-9;
+  d.counts.forEach((c,i)=>{const at=new Date(t0+i*day),w=i/7|0,old=w<weeks-26?"old":"";
+   const sat=new Date(t0+(i+6)*day),col=e=>{e.style.setProperty("--w",w+1);e.style.setProperty("--m",Math.max(1,w-weeks+27))};if(i%7===0&&sat.getUTCMonth()!==month){month=sat.getUTCMonth();if(w-last>2&&w<weeks-1){const s=document.createElement("span");s.textContent=sat.toLocaleString("en",{month:"short",timeZone:"UTC"});col(s);s.className=old;out.push(s);last=w}}
+   const e=document.createElement("i");e.style.gridRow=i%7+2;col(e);e.className=old;e.dataset.l=c?Math.min(4,Math.ceil(4*Math.sqrt(c/max))):0;
+   e.title=`${c||"No"} contribution${c===1?"":"s"} on ${at.toLocaleDateString("en-GB",{day:"numeric",month:"long",timeZone:"UTC"})}`;out.push(e)});
+  cal.replaceChildren(...out);cal.setAttribute("aria-label",`${d.total} contributions in the last year`);cal.hidden=false;
+  const a=document.createElement("a");a.href="https://github.com/Anshuman-Singh-14";a.textContent=`${d.total} contributions`;$("#cal-sum").replaceChildren(a," in the last year.")};
+ get("https://raw.githubusercontent.com/Anshuman-Singh-14/Anshuman-Singh-14.github.io/data/contributions.json").catch(()=>get("assets/contributions.json")).then(draw).catch(()=>{})}
 
 /* ========== earlier versions: add one in versions/list.js ========== */
 if(window.VERSIONS){for(const v of [...VERSIONS].reverse()){const li=document.createElement("li"),a=document.createElement("a"),im=new Image(),t=document.createElement("span");a.href=`versions/${v.folder}/index.html`;im.src=`versions/${v.folder}/thumb.webp`;im.alt="Version "+v.folder;im.loading="lazy";t.textContent=v.date;a.append(im,t);li.append(a);$("#past").append(li)}$("#old").hidden=false}
